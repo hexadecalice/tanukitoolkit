@@ -17,6 +17,11 @@ DHCP_STARVE_RETRY = 3
 DHCP_STARVE_TIMEOUT = 15
 
 
+#Timers for T1/T2
+T1_DEFAULT = 150
+T2_DEFAULT = 300 
+
+
 """The shit below is (mostly) used in generating DHCP layers for the automatic responses to clients. 
 Its so damn big because the list of parameters a client can request from a DHCP server is /quite fucking long/ 
 Most of them are not used nor requested. Ones that have plausible default values (like DNS servers, time servers, etc) are filled in with such
@@ -35,9 +40,12 @@ Leave those little shits alone! """
 
 
 
-
+TEN_MIN_LEASE = 600 
+HALF_HOUR_LEASE = 1800
+HOUR_LEASE = 3600 
 DAY_LEASE = 86400
 WEEK_LEASE = 604800
+
 
 
 
