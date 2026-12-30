@@ -175,7 +175,7 @@ We check our flags to see if we need to spin up a starvation thread
 Then the rogue server is spun up and begins listeninggg"""
 device_ip = None
 subnet = None
-def start_rogue_dhcp(router_ip=device_ip, server_ip=device_ip, dns_ip=device_ip, interface=str(conf.iface), lease_time=rogue_config.TEN_MIN_LEASE, starve=False, acc_observed=False):
+def start_rogue_dhcp(router_ip=device_ip, server_ip=device_ip, dns_ip=device_ip, interface=str(conf.iface), lease_time=rogue_config.TEN_MIN_LEASE, starve=False, ack_obv=False):
     device_ip = utilities.get_ip(interface)
     subnet = utilities.get_subnetmask(interface)
     try:
@@ -332,7 +332,6 @@ def start_rogue_dhcp(router_ip=device_ip, server_ip=device_ip, dns_ip=device_ip,
                         case _: 
                             return
                     complete_packet = base_layer/dhcp_layer
-                    print(complete_packet.show())
                     sendp(complete_packet, verbose=False)
                     utilities.print_info(f"Response of type {complete_packet[DHCP].getopt("message-type")} sent!")
                   
